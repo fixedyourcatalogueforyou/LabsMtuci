@@ -1,0 +1,55 @@
+#include <iostream>
+#include <string>
+#include <clocale>
+using namespace std;
+bool proverka(string s, int base) {
+    for (int i = 0; i < s.length(); i++) {
+        if (base == 2) {
+            if (s[i] != '0' && s[i] != '1')
+                return false;
+        }
+        if (base == 8) {
+            if (s[i] < '0' || s[i] > '7')
+                return false;
+        }
+    }
+    return true;
+}
+string slozhenie(string a, string b, int base) {
+    string result = "";
+    int carry = 0;
+    int i = a.length() - 1;
+    int j = b.length() - 1;
+    while (i >= 0 || j >= 0 || carry) {
+        int sum = carry;
+        if (i >= 0) {
+            sum += a[i] - '0';
+            i--;
+        }
+        if (j >= 0) {
+            sum += b[j] - '0';
+            j--;
+        }
+        result = char('0' + (sum % base)) + result;
+        carry = sum / base;
+    }
+    return result;
+}
+int main() {
+    int system;
+    setlocale(LC_ALL, "RUS");
+    string A, B;
+    cout << "Выберите систему счисления (2 - двоичная, 8 - восьмеричная): ";
+    cin >> system;
+    cout << "Введите первое число: ";
+    cin >> A;
+    cout << "Введите второе число: ";
+    cin >> B;
+    if (!proverka(A, system) || !proverka(B, system)) {
+        cout << "Ошибка! Неверные цифры для выбранной системы." << endl;
+        return 0;
+    }
+    string result = slozhenie(A, B, system);
+    cout << "Результат сложения: " << result << endl;
+    return 0;
+}
