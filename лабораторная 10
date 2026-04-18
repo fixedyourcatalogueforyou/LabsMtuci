@@ -1,0 +1,19 @@
+#include <iostream>
+#include <vector>
+#include <numeric>
+using namespace std;
+int main() {
+    setlocale(LC_ALL, "rus");
+    int a;
+    cout << "кол-во чисел в списке = ";
+    cin >> a;
+    vector<int> spis;
+    for (int i = 0; i < a; i++) {
+        int b;
+        cin >> b;
+        spis.push_back(b);
+    }
+    double result = accumulate(spis.begin(), spis.end(), 0.0) / spis.size();
+    cout << result << endl;
+    return 0;
+}
